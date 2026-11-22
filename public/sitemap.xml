@@ -186,6 +186,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://thesonichive.com/blog/outdoor-pod-size-guide/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://thesonichive.com/blog/sonichive-wins-superbrands-2025-award/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
