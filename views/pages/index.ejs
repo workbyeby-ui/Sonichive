@@ -36,10 +36,10 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
   <link rel="preload" as="image" href="/images/Meeting%20Pods%20-%20Hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
   <style>
-    :root{--bg:#FAFAFA;--bg2:#F2F3F5;--bg3:#E8EAED;--red:#D42020;--red-d:rgba(212,32,32,0.07);--red-b:rgba(212,32,32,0.22);--text:#0A0A0F;--muted:#6B7280;--border:rgba(0,0,0,0.09);--card:rgba(0,0,0,0.03);--fh:'Poppins',sans-serif;--fb:'Poppins',sans-serif;--max:1280px}
+    :root{--bg:#FAFAFA;--bg2:#F2F3F5;--bg3:#E8EAED;--red:#D42020;--red-d:rgba(212,32,32,0.07);--red-b:rgba(212,32,32,0.22);--text:#0A0A0F;--muted:#6B7280;--border:rgba(0,0,0,0.09);--card:rgba(0,0,0,0.03);--fh:'Space Grotesk',sans-serif;--fb:'Poppins',sans-serif;--max:1280px}
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
     body{background:var(--bg);color:var(--text);font-family:var(--fb);-webkit-font-smoothing:antialiased;max-width:100%}
@@ -254,7 +254,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     #value-props{padding:6rem 0;position:relative;overflow:hidden;background-color:var(--bg2);background-image:linear-gradient(to right,rgba(242,243,245,.92) 20%,rgba(242,243,245,.6) 45%,rgba(242,243,245,.15) 70%,transparent 100%),url('images/why-bg.webp');background-size:cover;background-position:center}
     #value-props .wrap{position:relative;z-index:1}
     .vp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:6rem}
-    .vp-card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:1.75rem;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;overflow:hidden}
+    .vp-card{background:#FFF;border:1px solid var(--border);border-radius:8px;padding:1.75rem;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;position:relative;overflow:hidden}
     .vp-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),#FF6B6B);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
     .vp-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.12)}
     .vp-card:hover::after{transform:scaleX(1)}
@@ -277,10 +277,13 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     .proc-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-family:var(--fb);margin-bottom:1.5rem}
     .proc-title{font-family:var(--fh);font-size:clamp(2rem,3vw,3.25rem);font-weight:400;color:#FFF;line-height:1.05;letter-spacing:-.02em;margin-bottom:1.25rem}
     .proc-desc{font-size:.9rem;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:2.5rem;max-width:300px}
-    .proc-right{padding:5rem 2rem 5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;border-left:1px solid rgba(255,255,255,.07)}
-    .ps-card{display:flex;flex-direction:column;gap:.75rem}
-    .ps-icon{width:46px;height:46px;border:1.5px solid rgba(212,32,32,.45);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--red);flex-shrink:0;margin-bottom:.25rem}
-    .ps-card-title{font-family:var(--fh);font-size:1rem;font-weight:400;color:#FFF;line-height:1.2}
+    .proc-right{padding:5rem 2rem 5rem 4rem;position:relative;border-left:1px solid rgba(255,255,255,.07)}
+    .ps-spine{position:absolute;left:calc(4rem + 23px);top:5rem;bottom:5rem;width:1px;background:rgba(255,255,255,.12)}
+    .ps-row{display:flex;gap:1.75rem;padding:1.5rem 0}
+    .ps-row:not(:last-child){border-bottom:1px solid rgba(255,255,255,.06)}
+    .ps-num{font-family:var(--fh);font-size:1.05rem;font-weight:600;color:var(--red);width:46px;height:46px;border-radius:50%;background:#0D0D0D;border:1.5px solid rgba(212,32,32,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1}
+    .ps-body{padding-top:.3rem}
+    .ps-card-title{font-family:var(--fh);font-size:1rem;font-weight:500;color:#FFF;line-height:1.2;margin-bottom:.4rem}
     .ps-card-desc{font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.65}
     @media(max-width:1024px){.proc-inner{grid-template-columns:1fr}.proc-right{border-left:none;border-top:1px solid rgba(255,255,255,.07);padding:3rem 2rem 4rem}}
     @media(max-width:768px){.proc-right{grid-template-columns:1fr}.proc-left{padding:4rem 1.5rem 2rem}}
@@ -309,7 +312,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     .t-track{display:flex;gap:1.5rem;width:max-content;animation:tScroll 32s linear infinite;will-change:transform}
     .t-track:hover{animation-play-state:paused}
     @keyframes tScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .t-card{width:290px;aspect-ratio:1/1;background:#FFF;border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.5rem;flex-shrink:0;box-shadow:0 2px 16px rgba(0,0,0,.05);position:relative;overflow:hidden}
+    .t-card{width:320px;background:#FFF;border:1px solid var(--border);border-radius:10px;padding:1.5rem;flex-shrink:0;box-shadow:0 2px 16px rgba(0,0,0,.05);position:relative;overflow:hidden}
     .t-qmark{font-size:3rem;line-height:1;color:var(--red);font-family:Georgia,serif;margin-bottom:.1rem;display:block}
     .t-stars{color:var(--red);font-size:.78rem;letter-spacing:2px;margin-bottom:.7rem}
     .t-quote{font-size:.85rem;color:var(--text);line-height:1.7;margin-bottom:1.1rem;font-style:italic}
@@ -322,8 +325,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
 
     /* AWARD + CERTIFICATIONS */
     .cert-sec{padding:7rem 0;background:var(--bg2)}
-    .award-banner{display:flex;align-items:center;gap:2.5rem;background:#FFF;border:1px solid var(--border);border-radius:24px;padding:2rem 2.5rem;margin-bottom:4.5rem;text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;position:relative;overflow:hidden}
-    .award-banner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+    .award-banner{display:flex;align-items:center;gap:2.5rem;background:#FFF;border:1px solid var(--border);border-radius:12px;padding:2rem 2.5rem;margin-bottom:4.5rem;text-decoration:none;color:inherit;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;position:relative;overflow:hidden}
     .award-banner:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
     .award-banner-media{flex-shrink:0;width:160px;height:160px;border-radius:16px;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:.75rem}
     .award-banner-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
@@ -817,41 +819,34 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
       <a href="/vrt/" class="btn-red">Explore Pods &rarr;</a>
     </div>
     <div class="proc-right">
-      <div class="ps-card r">
-        <div class="ps-icon">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="8" height="8" rx="1.5"/><rect x="12" y="2" width="8" height="8" rx="1.5"/><rect x="2" y="12" width="8" height="8" rx="1.5"/><rect x="12" y="12" width="8" height="8" rx="1.5"/>
-          </svg>
+      <div class="ps-spine"></div>
+      <div class="ps-row r">
+        <div class="ps-num">01</div>
+        <div class="ps-body">
+          <div class="ps-card-title">Choose Your Pod</div>
+          <p class="ps-card-desc">Browse our 6-model range and find the perfect fit for your team size and workspace requirements.</p>
         </div>
-        <div class="ps-card-title">Choose Your Pod</div>
-        <p class="ps-card-desc">Browse our 6-model range and find the perfect fit for your team size and workspace requirements.</p>
       </div>
-      <div class="ps-card r">
-        <div class="ps-icon">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M15 3l4 4-10 10H5v-4L15 3z"/><path d="M13 5l4 4"/>
-          </svg>
+      <div class="ps-row r">
+        <div class="ps-num">02</div>
+        <div class="ps-body">
+          <div class="ps-card-title">Customise &amp; Quote</div>
+          <p class="ps-card-desc">Select colours, finishes, and add-ons. Get an instant quote or visit our Downtown Dubai showroom.</p>
         </div>
-        <div class="ps-card-title">Customise &amp; Quote</div>
-        <p class="ps-card-desc">Select colours, finishes, and add-ons. Get an instant quote or visit our Downtown Dubai showroom.</p>
       </div>
-      <div class="ps-card r">
-        <div class="ps-icon">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 15h14l3-5H5L2 4H1"/><circle cx="8" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>
-          </svg>
+      <div class="ps-row r">
+        <div class="ps-num">03</div>
+        <div class="ps-body">
+          <div class="ps-card-title">Delivered to You</div>
+          <p class="ps-card-desc">We handle all logistics across the UAE and Middle East. Your pod arrives fully quality-checked.</p>
         </div>
-        <div class="ps-card-title">Delivered to You</div>
-        <p class="ps-card-desc">We handle all logistics across the UAE and Middle East. Your pod arrives fully quality-checked.</p>
       </div>
-      <div class="ps-card r">
-        <div class="ps-icon">
-          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 2L5 13h7l-3 7 10-11h-7l3-7z"/>
-          </svg>
+      <div class="ps-row r">
+        <div class="ps-num">04</div>
+        <div class="ps-body">
+          <div class="ps-card-title">Tool-Free Setup</div>
+          <p class="ps-card-desc">Plug in, power up, and you're done. No drilling, no contractors - just instant acoustic perfection.</p>
         </div>
-        <div class="ps-card-title">Tool-Free Setup</div>
-        <p class="ps-card-desc">Plug in, power up, and you're done. No drilling, no contractors - just instant acoustic perfection.</p>
       </div>
     </div>
   </div>
