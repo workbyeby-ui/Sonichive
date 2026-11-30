@@ -150,7 +150,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 /* ── Quote endpoint ─────────────────────────────────────────── */
-const LEAD_TO    = process.env.LEAD_TO || 'info@thesonichive.com';
+// Every lead (main website contact form + all Google Ads landing pages —
+// UAE and Saudi Arabia — share this one /api/quote endpoint) is emailed to
+// both the primary inbox and Sana Farheen's, regardless of LEAD_TO overrides.
+const LEAD_TO    = [process.env.LEAD_TO || 'info@thesonichive.com', 'sanafarheen@thesonichive.com'].join(', ');
 const LEADS_FILE = path.join(__dirname, 'leads.jsonl');
 
 app.post('/api/quote', async (req, res) => {
