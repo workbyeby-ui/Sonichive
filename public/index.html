@@ -201,11 +201,19 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     #products-teaser{padding:7rem 0}
     .pt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5rem}
     .pt-card{background:#FAFAFA;border:none;border-radius:30px;display:flex;flex-direction:row;align-items:stretch;transition:box-shadow .3s,transform .3s;text-decoration:none;color:inherit;overflow:hidden;box-shadow:15px 15px 30px #d4d4d4,-15px -15px 30px #ffffff;position:relative}
+    .pt-rental-card{aspect-ratio:16/9;min-height:0}
+    .pt-rental-card .pt-left{padding:3rem 3rem 5.5rem;max-width:560px}
+    .pt-rental-card .pt-series-name{font-size:.8rem}
+    .pt-rental-card .pt-name{font-size:clamp(2rem,3.2vw,2.75rem);margin-bottom:.6rem}
+    .pt-rental-card .pt-meta{font-size:1rem;margin-bottom:1.1rem}
+    .pt-rental-card .pt-desc{font-size:1.05rem;line-height:1.75}
+    .pt-rental-card .pt-btn{font-size:1rem;padding:.85rem 2rem;left:3rem;bottom:3rem}
+    @media(max-width:768px){.pt-rental-card .pt-left{padding:1.75rem 1.5rem 1rem;max-width:none}.pt-rental-card .pt-name{font-size:1.7rem}.pt-rental-card .pt-desc{font-size:.9rem}.pt-rental-card .pt-btn{font-size:.85rem;padding:.6rem 1.4rem}}
     .pt-card:hover{box-shadow:18px 18px 36px #cccccc,-18px -18px 36px #ffffff;transform:translateY(-3px)}
     .pt-left{flex:1;display:flex;flex-direction:column;padding:2rem 2rem 4.5rem}
-    .pt-right{width:240px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:1.5rem 1.5rem 1.5rem 0}
-    .pt-pod-wrap{display:flex;flex-direction:column;align-items:center}
-    .pt-pod-wrap img{width:auto;max-height:320px;object-fit:contain;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+    .pt-right{width:300px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:1.25rem 1.25rem 1.25rem 0}
+    .pt-pod-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:290px}
+    .pt-pod-wrap img{max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain;flex-shrink:0;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
     .pt-pod-shadow{width:65%;height:18px;background:radial-gradient(ellipse at center,rgba(0,0,0,.22) 0%,transparent 68%);border-radius:50%;margin-top:2px;transition:width .4s,opacity .4s}
     .pt-card:hover .pt-pod-wrap img{transform:scale(1.06) translateY(-8px)}
     .pt-card:hover .pt-pod-shadow{width:50%;opacity:.65}
@@ -379,7 +387,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     .c-chip:hover img{filter:grayscale(0%);opacity:1}
 
     @media(max-width:1024px){.pt-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem}.vp-grid{grid-template-columns:1fr 1fr}.process-steps{grid-template-columns:1fr 1fr}.process-steps::before{display:none}}
-    @media(max-width:768px){.pt-grid{grid-template-columns:1fr;gap:1rem}.pt-card{flex-direction:column}.pt-left{padding-bottom:1.5rem!important}.pt-right{width:100%;padding:0 1.5rem 1rem;justify-content:center}.pt-pod-wrap img{max-height:160px}.pt-pod-shadow{display:none}.pt-btn{position:static!important;margin:0 1.5rem 1.5rem!important;align-self:flex-start}.vp-grid{grid-template-columns:1fr}.uc-grid{grid-template-columns:1fr}.uc-card.tall{grid-row:auto}#value-props{background-image:linear-gradient(rgba(242,243,245,.93),rgba(242,243,245,.93)),url('/images/why-bg.webp')}.h-orb{display:none!important}.h-con,.h-vid{transform:none!important}#cg{display:none!important}#sec-dots{display:none!important}.h-badge,.h-h1,.h-sub,.h-ctas,.h-stats-row,.h-scroll{animation:none!important;opacity:1!important;transform:none!important}.h-dot,.h-bar{animation:none!important}.t-track,.marquee-row{will-change:auto!important}.r,.rl,.rr,.rs{opacity:1!important;transform:none!important;transition:none!important}.r.on,.rl.on,.rr.on,.rs.on{opacity:1!important;transform:none!important}}
+    @media(max-width:768px){.pt-grid{grid-template-columns:1fr;gap:1rem}.pt-card{flex-direction:column}.pt-rental-card{aspect-ratio:auto}.pt-left{padding-bottom:1.5rem!important}.pt-right{width:100%;padding:0 1.5rem 1rem;justify-content:center}.pt-pod-wrap img{max-height:160px}.pt-pod-shadow{display:none}.pt-btn{position:static!important;margin:0 1.5rem 1.5rem!important;align-self:flex-start}.vp-grid{grid-template-columns:1fr}.uc-grid{grid-template-columns:1fr}.uc-card.tall{grid-row:auto}#value-props{background-image:linear-gradient(rgba(242,243,245,.93),rgba(242,243,245,.93)),url('/images/why-bg.webp')}.h-orb{display:none!important}.h-con,.h-vid{transform:none!important}#cg{display:none!important}#sec-dots{display:none!important}.h-badge,.h-h1,.h-sub,.h-ctas,.h-stats-row,.h-scroll{animation:none!important;opacity:1!important;transform:none!important}.h-dot,.h-bar{animation:none!important}.t-track,.marquee-row{will-change:auto!important}.r,.rl,.rr,.rs{opacity:1!important;transform:none!important;transition:none!important}.r.on,.rl.on,.rr.on,.rs.on{opacity:1!important;transform:none!important}}
     @media(max-width:480px){.h-h1{font-size:clamp(1.55rem,7.5vw,2rem)}.h-ctas{flex-direction:row;gap:.45rem}.btn-red,.btn-wh{flex:1;padding:.6rem .5rem;font-size:.75rem}.h-stats-row{margin-top:1.5rem}.hsr-num{font-size:1.2rem}.hsr-lab{font-size:.6rem}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
     </style>
@@ -502,7 +510,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     <div class="nav-links" id="nav-links">
       <div class="nav-dd">
         <button class="nd-toggle " aria-haspopup="true" aria-expanded="false">Products <svg class="nd-chev" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4.5l4 3 4-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="mega-wrap"><div class="mega-bg"></div><div class="mega-head"><span class="mega-eye">Product Series</span></div><div class="mega-divider"></div><div class="mega-grid"><a href="/vrt" class="mc mc-vrt"><div class="mc-img-w"><img src="/images/Pods/all Color and Size/Photos of ART and VRT pod/Photos of ART and VRT pod/VRT  (with glass at back wall)/VRT SM 1.webp" alt="VRT" loading="lazy"></div><div class="mc-name">VRT</div><p class="mc-desc">Plug-and-play soundproofing for any team size. Installed in under 2 hours.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/vr" class="mc mc-vr"><div class="mc-img-w"><img src="/pods/VR series/VR S/VR-3D-black0000.webp" alt="VR" loading="lazy"></div><div class="mc-name">VR</div><p class="mc-desc">A distinct pod series, S, M, L, XL and XXL sizes with full colour customisation.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/home-pod" class="mc mc-home"><div class="mc-img-w"><img src="/images/Pods/Home-Pod/SF-1128-1.webp" alt="Home Pod" loading="lazy"></div><div class="mc-name">Home Pod</div><p class="mc-desc">Purpose-built for home offices, streaming studios and music practice.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/outdoor-pods" class="mc mc-outdoor"><div class="mc-img-w"><img src="/images/Pods/OutDoor%20Pods/Outdoor%20pod%20-%20L.webp" alt="Outdoor Pods" loading="lazy"></div><div class="mc-name">Outdoor Pods</div><p class="mc-desc">Weather-resistant, air-conditioned backyard silence booths for outdoor spaces.</p><span class="mc-link">Explore Series &#x2192;</span></a></div><div class="mega-foot"><a href="/rental-pods" class="mf-link"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Rent a Pod</a><a href="/contact" class="mf-link mf-cta" style="margin-left:auto">Get a Quote &#x2192;</a></div></div>
+        <div class="mega-wrap"><div class="mega-bg"></div><div class="mega-head"><span class="mega-eye">Product Series</span></div><div class="mega-divider"></div><div class="mega-grid"><a href="/vrt" class="mc mc-vrt"><div class="mc-img-w"><img src="/images/Pods/all Color and Size/Photos of ART and VRT pod/Photos of ART and VRT pod/VRT  (with glass at back wall)/VRT SM 1.webp" alt="VRT" loading="lazy"></div><div class="mc-name">VRT</div><p class="mc-desc">Plug-and-play soundproofing for any team size. Installed in under 2 hours.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/vr" class="mc mc-vr"><div class="mc-img-w"><img src="/pods/VR series/VR S/VR-3D-black0000.webp" alt="VR" loading="lazy"></div><div class="mc-name">VR</div><p class="mc-desc">A distinct pod series, S, M, L, XL and XXL sizes with full colour customisation.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/vrs-pod" class="mc mc-vrs"><div class="mc-img-w"><img src="/images/Pods/VRS/vrs-m-graphite-front.webp" alt="VRS Pod" loading="lazy"></div><div class="mc-name">VRS Pod</div><p class="mc-desc">Industrial-styled pods with a metallic gray shell. Unbeatable cost performance.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/vrq-pod" class="mc mc-vrq"><div class="mc-img-w"><img src="/images/Pods/VRQ/vrq-m2-denim.webp" alt="VRQ Pod" loading="lazy"></div><div class="mc-name">VRQ Pod</div><p class="mc-desc">Rounded acoustic furniture for malls, transit hubs and open-plan offices.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/home-pod" class="mc mc-home"><div class="mc-img-w"><img src="/images/Pods/Home-Pod/SF-1128-1.webp" alt="Home Pod" loading="lazy"></div><div class="mc-name">Home Pod</div><p class="mc-desc">Purpose-built for home offices, streaming studios and music practice.</p><span class="mc-link">Explore Series &#x2192;</span></a><a href="/outdoor-pods" class="mc mc-outdoor"><div class="mc-img-w"><img src="/images/Pods/OutDoor%20Pods/Outdoor%20pod%20-%20L.webp" alt="Outdoor Pods" loading="lazy"></div><div class="mc-name">Outdoor Pods</div><p class="mc-desc">Weather-resistant, air-conditioned backyard silence booths for outdoor spaces.</p><span class="mc-link">Explore Series &#x2192;</span></a></div><div class="mega-foot"><a href="/rental-pods" class="mf-link"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M4 4V3a1 1 0 011-1h4a1 1 0 011 1v1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Rent a Pod</a><a href="/contact" class="mf-link mf-cta" style="margin-left:auto">Get a Quote &#x2192;</a></div></div>
       </div>
       <a href="/rental-pods" class="">Rent a Pod</a>
       <a href="/use-cases" class="">Use Cases</a>
@@ -658,14 +666,58 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
       <div class="rl">
         <p class="s-label">Our Products</p>
         <h2 class="s-title">Find Your Perfect Pod</h2>
-        <p class="s-sub">Five distinct product lines — from standard acoustic pods to bespoke designer installations, residential retreats, outdoor booths, and flexible rentals.</p>
+        <p class="s-sub">Seven distinct product lines — from standard acoustic pods to bespoke designer installations, residential retreats, outdoor booths, public-space furniture, and flexible rentals.</p>
       </div>
       <a href="/vrt/" class="sec-link rr">View All Products →</a>
     </div>
     <div class="pt-grid">
 
+      <!-- VRS Pod -->
+      <a class="pt-card r d1" href="/vrs-pod/">
+        <div class="pt-left">
+          <div class="pt-series">
+            <div class="pt-series-meta">
+              <span class="pt-series-name" style="color:#D42020">Industrial Series</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
+            </div>
+          </div>
+          <div class="pt-name">VRS Pod</div>
+          <div class="pt-meta">S · SM · M · M2 · ML · L</div>
+          <p class="pt-desc">Industrial-styled acoustic pods with a metallic gray shell and colour-blocked interior. Unbeatable cost performance.</p>
+        </div>
+        <div class="pt-right">
+          <div class="pt-pod-wrap">
+            <img src="/images/Pods/VRS/vrs-m-graphite-front.webp" alt="VRS Pod" loading="lazy">
+            <div class="pt-pod-shadow"></div>
+          </div>
+        </div>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
+      <!-- VRQ Pod -->
+      <a class="pt-card r d2" href="/vrq-pod/">
+        <div class="pt-left">
+          <div class="pt-series">
+            <div class="pt-series-meta">
+              <span class="pt-series-name" style="color:#D42020">Public Space Series</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
+            </div>
+          </div>
+          <div class="pt-name">VRQ Pod</div>
+          <div class="pt-meta">S · SM · M2 · ML · L · XL</div>
+          <p class="pt-desc">Rounded acoustic furniture for malls, transit hubs and open-plan offices. Bidirectional sound absorption, touch control hub.</p>
+        </div>
+        <div class="pt-right">
+          <div class="pt-pod-wrap">
+            <img src="/images/home-cards/vrq-card.webp" alt="VRQ Pod" loading="lazy">
+            <div class="pt-pod-shadow"></div>
+          </div>
+        </div>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
       <!-- VRT -->
-      <a class="pt-card r d1" href="/vrt/">
+      <a class="pt-card r d3" href="/vrt/">
         <div class="pt-left">
           <div class="pt-series">
             <div class="pt-series-meta">
@@ -679,11 +731,11 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
         </div>
         <div class="pt-right">
           <div class="pt-pod-wrap">
-            <img src="/images/Pods/all Color and Size/Photos of ART and VRT pod/Photos of ART and VRT pod/VRT  (with glass at back wall)/VRT SM 1.webp" alt="VRT" loading="lazy">
+            <img src="/images/home-cards/vrt-card.webp" alt="VRT" loading="lazy">
             <div class="pt-pod-shadow"></div>
           </div>
         </div>
-        <span class="pt-btn">Explore Models <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
       <!-- VR -->
@@ -691,21 +743,21 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
         <div class="pt-left">
           <div class="pt-series">
             <div class="pt-series-meta">
-              <span class="pt-series-name" style="color:#1D4ED8">Standard Series</span>
-              <div class="pt-series-line" style="background:#1D4ED8"></div>
+              <span class="pt-series-name" style="color:#D42020">Standard Series</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
             </div>
           </div>
           <div class="pt-name">VR</div>
-          <div class="pt-meta" style="color:#1D4ED8">S · M · L · XL · XXL</div>
+          <div class="pt-meta">S · M · L · XL · XXL</div>
           <p class="pt-desc">A distinct acoustic pod series with modular S, M, L, XL and XXL configurations for any team size.</p>
         </div>
         <div class="pt-right">
           <div class="pt-pod-wrap">
-            <img src="/pods/VR series/VR S/VR-3D-black0000.webp" alt="VR" loading="lazy">
+            <img src="/images/home-cards/vr-card.webp" alt="VR" loading="lazy">
             <div class="pt-pod-shadow"></div>
           </div>
         </div>
-        <span class="pt-btn">Explore Models <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
       <!-- Home Pod -->
@@ -713,21 +765,21 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
         <div class="pt-left">
           <div class="pt-series">
             <div class="pt-series-meta">
-              <span class="pt-series-name" style="color:#0F766E">Residential Series</span>
-              <div class="pt-series-line" style="background:#0F766E"></div>
+              <span class="pt-series-name" style="color:#D42020">Residential Series</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
             </div>
           </div>
           <div class="pt-name">Home Pod</div>
-          <div class="pt-meta" style="color:#0F766E">For Home</div>
+          <div class="pt-meta">For Home</div>
           <p class="pt-desc">The world's most liveable acoustic pod. Purpose-built for home offices and focused remote work.</p>
         </div>
         <div class="pt-right">
           <div class="pt-pod-wrap">
-            <img src="/images/Pods/Home-Pod/SF-1128-1.webp" alt="Home Pod" loading="lazy">
+            <img src="/images/home-cards/home-pod-card.webp" alt="Home Pod" loading="lazy">
             <div class="pt-pod-shadow"></div>
           </div>
         </div>
-        <span class="pt-btn">Explore Models <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
       <!-- Outdoor Pods -->
@@ -735,39 +787,39 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
         <div class="pt-left">
           <div class="pt-series">
             <div class="pt-series-meta">
-              <span class="pt-series-name" style="color:#16A34A">Outdoor Series</span>
-              <div class="pt-series-line" style="background:#16A34A"></div>
+              <span class="pt-series-name" style="color:#D42020">Outdoor Series</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
             </div>
           </div>
           <div class="pt-name">Outdoor Pods</div>
-          <div class="pt-meta" style="color:#16A34A">4 · 6 · 8 Person &mdash; Backyard, Terrace &amp; Courtyard</div>
+          <div class="pt-meta">4 · 6 · 8 Person &mdash; Backyard, Terrace &amp; Courtyard</div>
           <p class="pt-desc">Weather-resistant, air-conditioned soundproof booths engineered for outdoor use. Grade III waterproof, thermally insulated, E0 certified.</p>
         </div>
         <div class="pt-right">
           <div class="pt-pod-wrap">
-            <img src="/images/Pods/OutDoor%20Pods/Outdoor%20pod%20-%20L.webp" alt="Outdoor Pods" loading="lazy">
+            <img src="/images/home-cards/outdoor-card.webp" alt="Outdoor Pods" loading="lazy">
             <div class="pt-pod-shadow"></div>
           </div>
         </div>
-        <span class="pt-btn" style="border-color:rgba(22,163,74,.3);color:#16A34A">Explore Outdoor Pods <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pt-btn">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
       <!-- Rent a Pod -->
-      <a class="pt-card r d5" href="/rental-pods/" style="grid-column:1/-1">
+      <a class="pt-card pt-rental-card r d5" href="/rental-pods/" style="grid-column:1/-1">
         <img src="/images/sonichive-office-pods_silence-booth-3.webp" alt="Acoustic office pod for private work and distraction-free focus" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none">
         <div style="position:absolute;inset:0;background:linear-gradient(120deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 100%);z-index:1;pointer-events:none"></div>
         <div class="pt-left" style="position:relative;z-index:2">
           <div class="pt-series">
             <div class="pt-series-meta">
-              <span class="pt-series-name" style="color:#FBBF24">Rental Service</span>
-              <div class="pt-series-line" style="background:#FBBF24"></div>
+              <span class="pt-series-name" style="color:#D42020">Rental Service</span>
+              <div class="pt-series-line" style="background:#D42020"></div>
             </div>
           </div>
           <div class="pt-name" style="color:#FFF">Rent a Pod</div>
-          <div class="pt-meta" style="color:#FBBF24">Events · Trade Shows · Temporary Office</div>
+          <div class="pt-meta">Events · Trade Shows · Temporary Office</div>
           <p class="pt-desc" style="color:rgba(255,255,255,.72)">Flexible pod hire delivered and installed across the UAE &amp; Middle East. Ideal for exhibitions, events and short-term workspace needs.</p>
         </div>
-        <span class="pt-btn" style="z-index:2;border-color:rgba(255,255,255,.28);color:#FFF">View Rental Options <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="pt-btn" style="z-index:2;border-color:rgba(255,255,255,.28);color:#FFF">Explore Series <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 
     </div>

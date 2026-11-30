@@ -212,7 +212,7 @@
 .mega-all-link{font-size:.76rem;color:rgba(0,0,0,.4);transition:color .2s;display:flex;align-items:center;gap:.35rem}
 .mega-all-link:hover{color:rgba(0,0,0,.8)}
 .mega-divider{height:1px;background:rgba(0,0,0,.08)}
-.mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;padding:1rem;position:relative;z-index:1}
+.mega-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;padding:1rem;position:relative;z-index:1}
 .mc{display:flex;flex-direction:column;padding:1.3rem 1.2rem 1.4rem;border-radius:14px;text-decoration:none;position:relative;overflow:hidden;transition:background .2s}
 .mc::after{content:"";position:absolute;inset:0;border-radius:14px;border:1px solid transparent;transition:border-color .2s;pointer-events:none}
 .mc-img-w{height:160px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:.9rem}
@@ -229,6 +229,9 @@
 .mc-plus:hover{background:rgba(184,134,11,.05)}.mc-plus:hover::after{border-color:rgba(146,64,14,.22)}.mc-plus .mc-badge{background:rgba(184,134,11,.1);color:#92400E;border:1px solid rgba(146,64,14,.25)}.mc-plus .mc-link{color:#92400E}
 .mc-home:hover{background:rgba(20,184,166,.05)}.mc-home:hover::after{border-color:rgba(15,118,110,.2)}.mc-home .mc-badge{background:rgba(20,184,166,.1);color:#0F766E;border:1px solid rgba(15,118,110,.22)}.mc-home .mc-link{color:#0F766E}
 .mc-vr:hover{background:rgba(37,99,235,.05)}.mc-vr:hover::after{border-color:rgba(37,99,235,.2)}.mc-vr .mc-badge{background:rgba(37,99,235,.1);color:#60A5FA;border:1px solid rgba(37,99,235,.22)}.mc-vr .mc-link{color:#60A5FA}
+.mc-vrs:hover{background:rgba(194,65,12,.05)}.mc-vrs:hover::after{border-color:rgba(194,65,12,.22)}.mc-vrs .mc-badge{background:rgba(194,65,12,.1);color:#C2410C;border:1px solid rgba(194,65,12,.25)}.mc-vrs .mc-link{color:#C2410C}
+.mc-vrq:hover{background:rgba(79,100,121,.05)}.mc-vrq:hover::after{border-color:rgba(79,100,121,.22)}.mc-vrq .mc-badge{background:rgba(79,100,121,.1);color:#4F6479;border:1px solid rgba(79,100,121,.25)}.mc-vrq .mc-link{color:#4F6479}
+.mc-outdoor:hover{background:rgba(22,163,74,.05)}.mc-outdoor:hover::after{border-color:rgba(22,163,74,.2)}.mc-outdoor .mc-badge{background:rgba(22,163,74,.1);color:#16A34A;border:1px solid rgba(22,163,74,.22)}.mc-outdoor .mc-link{color:#16A34A}
 .mega-foot{display:flex;align-items:center;gap:1.25rem;padding:.85rem 1.5rem;border-top:1px solid rgba(0,0,0,.08);position:relative;z-index:1}
 .mf-link{display:flex;align-items:center;gap:.45rem;font-size:.76rem;color:rgba(0,0,0,.45);transition:color .2s;text-decoration:none;white-space:nowrap}
 .mf-link:hover{color:rgba(0,0,0,.75)}
