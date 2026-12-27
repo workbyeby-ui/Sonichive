@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16644148366"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16644148366');
+</script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="/images/Faveicon-black.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= author.name %><%= author.title ? (', ' + author.title) : '' %> at SonicHive. <%= author.short_bio || '' %>">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://thesonichive.com/authors/<%= author.slug %>/">
+  <title><%= author.name %><%= author.title ? (' — ' + author.title) : '' %> — SonicHive</title>
+
+  <script type="application/ld+json"><%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": author.name,
+    "jobTitle": author.title || undefined,
+    "description": author.long_bio || author.short_bio || undefined,
+    "image": author.photo ? ("https://thesonichive.com" + author.photo) : undefined,
+    "url": "https://thesonichive.com/authors/" + author.slug + "/",
+    "worksFor": { "@type": "Organization", "name": "SonicHive", "url": "https://thesonichive.com" },
+    "sameAs": author.linkedin_url ? [author.linkedin_url] : undefined
+  }) %></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+  <style>
+    :root{--bg:#FFF;--bg2:#F5F5F7;--red:#D42020;--red-d:rgba(212,32,32,.07);--red-b:rgba(212,32,32,.22);--text:#1D1D1F;--muted:#6E6E73;--border:rgba(0,0,0,.08);--fh:'Poppins',sans-serif;--max:1280px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:var(--fh);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:900px;margin:0 auto;padding:0 2rem}
+    .au-hero{padding:9rem 0 4rem;border-bottom:1px solid var(--border);text-align:center}
+    .au-hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 1.5rem}
+    .au-name{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:500;letter-spacing:-.03em;margin-bottom:.4rem}
+    .au-title{font-size:1rem;color:var(--red);font-weight:500;margin-bottom:1.25rem}
+    .au-meta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-bottom:1.5rem}
+    .au-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--border);align-self:center}
+    .au-bio{max-width:640px;margin:0 auto;font-size:.975rem;line-height:1.85;color:#3a3a3c}
+    .au-linkedin{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.5rem;font-size:.85rem;font-weight:500;color:var(--red);border:1.5px solid var(--red-b);border-radius:100px;padding:.5rem 1.25rem}
+    #au-posts{padding:4rem 0 6rem}
+    .au-posts-title{font-size:1.1rem;font-weight:500;margin-bottom:1.5rem}
+    .au-posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .au-post-card{border:1px solid var(--border);border-radius:16px;padding:1.25rem;transition:box-shadow .3s,transform .3s}
+    .au-post-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+    .au-post-cat{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.5rem;display:block}
+    .au-post-title{font-size:.9rem;font-weight:500;line-height:1.4;margin-bottom:.5rem}
+    .au-post-date{font-size:.75rem;color:var(--muted)}
+    @media(max-width:860px){.au-posts-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.au-posts-grid{grid-template-columns:1fr}.au-hero{padding:6.5rem 1.25rem 3rem}}
+  </style>
+</head>
+<body>
+<%- include('../../partials/header', { page: 'blog' }) %>
+<div id="main-content" tabindex="-1" style="outline:none;position:absolute"></div>
+
+<section class="au-hero">
+  <div class="wrap">
+    <% if (author.photo) { %><img src="<%= author.photo %>" alt="<%= author.name %>"><% } %>
+    <h1 class="au-name"><%= author.name %></h1>
+    <% if (author.title) { %><div class="au-title"><%= author.title %></div><% } %>
+    <% if (author.expertise || author.years_experience) { %>
+    <div class="au-meta">
+      <% if (author.expertise) { %><span><%= author.expertise %></span><% } %>
+      <% if (author.expertise && author.years_experience) { %><span class="au-meta-dot"></span><% } %>
+      <% if (author.years_experience) { %><span><%= author.years_experience %> at SonicHive</span><% } %>
+    </div>
+    <% } %>
+    <p class="au-bio"><%= author.long_bio || author.short_bio || '' %></p>
+    <% if (author.credentials) { %><p class="au-bio" style="margin-top:1rem;color:var(--muted);font-size:.9rem"><strong style="color:var(--text)">Credentials:</strong> <%= author.credentials %></p><% } %>
+    <% if (author.linkedin_url) { %><a class="au-linkedin" href="<%= author.linkedin_url %>" target="_blank" rel="noopener">View LinkedIn Profile →</a><% } %>
+  </div>
+</section>
+
+<% if (posts && posts.length) { %>
+<section id="au-posts">
+  <div class="wrap">
+    <h2 class="au-posts-title">Articles by <%= author.name %></h2>
+    <div class="au-posts-grid">
+      <% posts.forEach(function(p){ %>
+      <a class="au-post-card" href="/blog/<%= p.slug %>/">
+        <span class="au-post-cat"><%= p.category %></span>
+        <div class="au-post-title"><%= p.title %></div>
+        <div class="au-post-date"><%= p.dateDisplay %></div>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../../partials/footer-full', { page: 'blog' }) %>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16644148366"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16644148366');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2167808507165226');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/webp" href="/images/Faveicon-black.webp">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= post.meta_description || post.excerpt %>">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="<%= author.name %>">
+  <link rel="canonical" href="<%= post.canonical_url || ('https://thesonichive.com/blog/' + post.slug + '/') %>">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="<%= post.meta_title || post.title %> — SonicHive">
+  <meta property="og:description" content="<%= post.meta_description || post.excerpt %>">
+  <meta property="og:url" content="https://thesonichive.com/blog/<%= post.slug %>">
+  <% if (post.og_image || post.featured_image) { %><meta property="og:image" content="https://thesonichive.com<%= post.og_image || post.featured_image %>"><% } %>
+  <title><%= post.meta_title || post.title %> — SonicHive Blog</title>
+
+  <script type="application/ld+json"><%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": post.title,
+    "description": post.excerpt,
+    "datePublished": post.published_at,
+    "dateModified": post.updated_at || post.published_at,
+    "image": post.featured_image ? ("https://thesonichive.com" + post.featured_image) : undefined,
+    "author": {
+      "@type": "Person",
+      "name": author.name,
+      "url": "https://thesonichive.com/authors/" + author.slug + "/",
+      "jobTitle": author.title || undefined
+    },
+    "reviewedBy": reviewedBy ? { "@type": "Person", "name": reviewedBy.name, "url": "https://thesonichive.com/authors/" + reviewedBy.slug + "/" } : undefined,
+    "publisher": { "@type": "Organization", "name": "SonicHive", "url": "https://thesonichive.com" },
+    "url": "https://thesonichive.com/blog/" + post.slug + "/",
+    "articleSection": post.category
+  }) %></script>
+
+  <!-- Schema: Breadcrumb -->
+  <script type="application/ld+json"><%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thesonichive.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://thesonichive.com/blog/" },
+      { "@type": "ListItem", "position": 3, "name": post.title, "item": "https://thesonichive.com/blog/" + post.slug + "/" }
+    ]
+  }) %></script>
+
+  <% if (faqPairs && faqPairs.length) { %>
+  <!-- Schema: FAQPage — mirrors the visible "Frequently Asked Questions"
+       section in the body. Google requires the schema to match visible
+       on-page content, so never add FAQ schema without the matching block. -->
+  <script type="application/ld+json"><%- JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqPairs.map(function(f){
+      return { "@type": "Question", "name": f.question, "acceptedAnswer": { "@type": "Answer", "text": f.answer } };
+    })
+  }) %></script>
+  <% } %>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"></noscript>
+  <style>
+    :root{--bg:#FFF;--bg2:#F5F5F7;--red:#D42020;--red-d:rgba(212,32,32,.07);--red-b:rgba(212,32,32,.22);--text:#1D1D1F;--muted:#6E6E73;--border:rgba(0,0,0,.08);--fh:'Poppins',sans-serif;--max:1280px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:var(--fh);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 2rem}
+    .art-hero{padding:9rem 0 4rem;background:#FFF;border-bottom:1px solid var(--border)}
+    .art-hero-inner{max-width:760px;margin:0 auto;text-align:center}
+    .art-cat{font-size:.68rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-d);border:1px solid var(--red-b);border-radius:100px;padding:.28rem .9rem;display:inline-block;margin-bottom:1.5rem}
+    .art-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:400;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.25rem;color:var(--text)}
+    .art-meta{display:flex;align-items:center;justify-content:center;gap:.75rem;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+    .art-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--border)}
+    .art-meta a{color:var(--muted);font-weight:500;transition:color .2s}
+    .art-meta a:hover{color:var(--red)}
+    .art-layout{display:grid;grid-template-columns:1fr 300px;gap:4rem;padding:4rem 0 6rem;align-items:start}
+    .art-featured-img{width:100%;border-radius:16px;margin-bottom:2.5rem;max-height:420px;object-fit:cover}
+    .art-body h2{font-size:1.4rem;font-weight:500;letter-spacing:-.025em;margin:2.5rem 0 .75rem;color:var(--text)}
+    .art-body h3{font-size:1.1rem;font-weight:500;margin:2rem 0 .6rem;color:var(--text)}
+    .art-body p{font-size:.975rem;line-height:1.9;color:#3a3a3c;margin-bottom:1.25rem}
+    .art-body ul,.art-body ol{padding-left:1.5rem;margin-bottom:1.25rem}
+    .art-body li{font-size:.975rem;line-height:1.8;color:#3a3a3c;margin-bottom:.4rem}
+    .art-body strong{color:var(--text);font-weight:600}
+    .art-body img{border-radius:12px;margin:1.5rem 0}
+    .art-body blockquote{border-left:3px solid var(--red);padding:.75rem 1.25rem;margin:1.5rem 0;background:var(--red-d);border-radius:0 8px 8px 0}
+    .art-body blockquote p{margin:0;font-style:italic;color:var(--text)}
+    .faq-section{margin-top:3rem}
+    .faq-section-title{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;margin-bottom:1.5rem;color:var(--text)}
+    .faq-block{border-bottom:1px solid var(--border);padding-bottom:1.25rem;margin-bottom:1.25rem}
+    .faq-block:last-child{border-bottom:none;margin-bottom:0}
+    .faq-q{font-size:1rem;font-weight:500;margin-bottom:.5rem;color:var(--text)}
+    .faq-a{font-size:.925rem;line-height:1.8;color:#3a3a3c}
+    .author-box{display:flex;gap:1.25rem;align-items:flex-start;background:var(--bg2);border-radius:16px;padding:1.75rem;margin-top:3rem}
+    .author-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex-shrink:0}
+    .author-box-name{font-size:.95rem;font-weight:600;color:var(--text)}
+    .author-box-name a{color:inherit}
+    .author-box-name a:hover{color:var(--red)}
+    .author-box-title{font-size:.78rem;color:var(--red);font-weight:500;margin-bottom:.5rem}
+    .author-box-bio{font-size:.85rem;color:var(--muted);line-height:1.7}
+    .reviewed-note{font-size:.78rem;color:var(--muted);margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+    .reviewed-note a{color:var(--red);font-weight:500}
+    .art-sidebar{position:sticky;top:6rem}
+    .sidebar-card{background:var(--bg2);border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}
+    .sidebar-card h4{font-size:.85rem;font-weight:600;margin-bottom:1rem;color:var(--text)}
+    .sidebar-related a{display:block;font-size:.82rem;color:var(--muted);padding:.6rem 0;border-bottom:1px solid var(--border);transition:color .2s;line-height:1.4}
+    .sidebar-related a:last-child{border-bottom:none}
+    .sidebar-related a:hover{color:var(--red)}
+    .sidebar-cta{background:var(--text);border-radius:16px;padding:1.75rem;text-align:center;color:#FFF}
+    .sidebar-cta h4{font-size:1rem;font-weight:500;margin-bottom:.6rem;line-height:1.35;color:#FFF}
+    .sidebar-cta p{font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:1.25rem;line-height:1.6}
+    .sidebar-cta a{display:inline-block;background:var(--red);color:#FFF;font-size:.85rem;font-weight:500;padding:.7rem 1.5rem;border-radius:100px;transition:background .2s}
+    .sidebar-cta a:hover{background:#b81c1c}
+    @media(max-width:1024px){.art-layout{grid-template-columns:1fr}.art-sidebar{position:static}}
+    @media(max-width:768px){.art-hero{padding:6.5rem 1.25rem 3rem}.art-hero-inner{padding:0 1.25rem}.art-layout{padding:3rem 0 4rem}.author-box{flex-direction:column;text-align:center}.author-box img{margin:0 auto}}
+  </style>
+</head>
+<body>
+<%- include('../../partials/header', { page: 'blog' }) %>
+<div id="main-content" tabindex="-1" style="outline:none;position:absolute"></div>
+
+<section class="art-hero">
+  <div class="art-hero-inner">
+    <span class="art-cat"><%= post.category %></span>
+    <h1 class="art-title"><%= post.title %></h1>
+    <div class="art-meta">
+      <a href="/authors/<%= author.slug %>/"><%= author.name %></a>
+      <span class="art-meta-dot"></span>
+      <span><%= publishedDisplay %></span>
+      <span class="art-meta-dot"></span>
+      <span><%= readTime %> min read</span>
+      <% if (post.category) { %><span class="art-meta-dot"></span><span><%= post.category %></span><% } %>
+    </div>
+  </div>
+</section>
+
+<section style="background:#FFF">
+  <div class="wrap">
+    <div class="art-layout">
+      <article class="art-body">
+        <% if (post.featured_image) { %><img class="art-featured-img" src="<%= post.featured_image %>" alt="<%= post.title %>"><% } %>
+
+        <%- post.body_html %>
+
+        <% if (faqPairs && faqPairs.length) { %>
+        <div class="faq-section">
+          <h2 class="faq-section-title">Frequently Asked Questions</h2>
+          <% faqPairs.forEach(function(f){ %>
+          <div class="faq-block">
+            <div class="faq-q"><%= f.question %></div>
+            <div class="faq-a"><%= f.answer %></div>
+          </div>
+          <% }); %>
+        </div>
+        <% } %>
+
+        <div class="author-box">
+          <% if (author.photo) { %><img src="<%= author.photo %>" alt="<%= author.name %>"><% } %>
+          <div>
+            <div class="author-box-name">Written by <a href="/authors/<%= author.slug %>/"><%= author.name %></a></div>
+            <% if (author.title) { %><div class="author-box-title"><%= author.title %></div><% } %>
+            <% if (author.short_bio) { %><p class="author-box-bio"><%= author.short_bio %></p><% } %>
+            <% if (reviewedBy) { %>
+            <div class="reviewed-note">Reviewed by <a href="/authors/<%= reviewedBy.slug %>/"><%= reviewedBy.name %></a><% if (reviewedBy.title) { %>, <%= reviewedBy.title %><% } %></div>
+            <% } %>
+          </div>
+        </div>
+      </article>
+
+      <aside class="art-sidebar">
+        <% if (relatedPosts && relatedPosts.length) { %>
+        <div class="sidebar-card sidebar-related">
+          <h4>Related Articles</h4>
+          <% relatedPosts.forEach(function(rp){ %>
+            <a href="/blog/<%= rp.slug %>/"><%= rp.title %></a>
+          <% }); %>
+        </div>
+        <% } %>
+        <div class="sidebar-cta">
+          <h4>Ready to Soundproof Your Space?</h4>
+          <p>Get a free quote from SonicHive's Dubai team — response within 2 business hours.</p>
+          <a href="/contact/">Get a Quote</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<%- include('../../partials/footer-full', { page: 'blog' }) %>
+</body>
+</html>

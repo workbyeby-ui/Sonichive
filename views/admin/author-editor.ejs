@@ -1,0 +1,66 @@
+<% var title = (author ? 'Edit' : 'New') + ' Author — SonicHive CMS' %>
+<%- include('_shell-top') %>
+<div class="admin-wrap" style="max-width:720px">
+  <div class="top-bar">
+    <h1 class="admin-h1"><%= author ? 'Edit Author' : 'New Author' %></h1>
+    <a class="btn btn-outline" href="/admin/authors">← Back to Authors</a>
+  </div>
+
+  <form method="post" enctype="multipart/form-data"
+        action="<%= author ? ('/admin/authors/' + author.id) : '/admin/authors' %>">
+    <div class="admin-card" style="padding:1.75rem">
+      <div class="row2">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required value="<%= author ? author.name : '' %>" placeholder="e.g. Rashid Al Marri">
+        </div>
+        <div class="field">
+          <label for="slug">URL Slug</label>
+          <input type="text" id="slug" name="slug" value="<%= author ? author.slug : '' %>" placeholder="auto-generated-from-name">
+          <div class="hint">Bio page at thesonichive.com/authors/&lt;slug&gt;/</div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="title">Job Title / Role</label>
+          <input type="text" id="title" name="title" value="<%= author ? (author.title||'') : '' %>" placeholder="e.g. Senior Acoustic Engineer">
+        </div>
+        <div class="field">
+          <label for="expertise">Area of Expertise</label>
+          <input type="text" id="expertise" name="expertise" value="<%= author ? (author.expertise||'') : '' %>" placeholder="e.g. Architectural Acoustics">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="years_experience">Years of Experience</label>
+          <input type="text" id="years_experience" name="years_experience" value="<%= author ? (author.years_experience||'') : '' %>" placeholder="e.g. 9 years">
+        </div>
+        <div class="field">
+          <label for="linkedin_url">LinkedIn / Professional Profile URL</label>
+          <input type="url" id="linkedin_url" name="linkedin_url" value="<%= author ? (author.linkedin_url||'') : '' %>" placeholder="https://linkedin.com/in/...">
+        </div>
+      </div>
+      <div class="field">
+        <label for="credentials">Credentials / Certifications</label>
+        <input type="text" id="credentials" name="credentials" value="<%= author ? (author.credentials||'') : '' %>" placeholder="e.g. INCE Member, B.Eng Acoustical Engineering">
+      </div>
+      <div class="field">
+        <label for="short_bio">Short Bio <span class="hint">(shown under the byline on every article)</span></label>
+        <textarea id="short_bio" name="short_bio" placeholder="One or two sentences."><%= author ? (author.short_bio||'') : '' %></textarea>
+      </div>
+      <div class="field">
+        <label for="long_bio">Full Bio <span class="hint">(shown on their author page)</span></label>
+        <textarea id="long_bio" name="long_bio" style="min-height:140px" placeholder="A fuller professional background establishing real experience and expertise."><%= author ? (author.long_bio||'') : '' %></textarea>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="photo">Headshot Photo</label>
+        <input type="file" id="photo" name="photo" accept="image/*">
+        <% if (author && author.photo) { %><img src="<%= author.photo %>" style="margin-top:.6rem;width:72px;height:72px;border-radius:50%;object-fit:cover"><% } %>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem">
+      <button class="btn" type="submit">Save Author</button>
+    </div>
+  </form>
+</div>
+<%- include('_shell-bottom') %>

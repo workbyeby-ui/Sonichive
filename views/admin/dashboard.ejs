@@ -1,0 +1,44 @@
+<% var title = 'Posts — SonicHive CMS' %>
+<%- include('_shell-top') %>
+<div class="admin-wrap">
+  <div class="top-bar">
+    <div>
+      <h1 class="admin-h1">Blog Posts</h1>
+      <p class="admin-sub" style="margin:0">Publishing here updates the live site directly — no developer needed.</p>
+    </div>
+    <a class="btn" href="/admin/posts/new">+ New Post</a>
+  </div>
+
+  <div class="admin-card">
+    <% if (!posts.length) { %>
+      <p class="empty">No posts yet. Create your first one.</p>
+    <% } else { %>
+    <table>
+      <thead><tr><th>Title</th><th>Author</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+      <tbody>
+        <% posts.forEach(function(p){ %>
+        <tr>
+          <td>
+            <div style="font-weight:600"><%= p.title %></div>
+            <div style="color:var(--muted);font-size:.78rem">/blog/<%= p.slug %>/</div>
+          </td>
+          <td><%= p.author_name || '—' %></td>
+          <td><span class="badge <%= p.status %>"><%= p.status %></span></td>
+          <td style="color:var(--muted)"><%= new Date(p.updated_at).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) %></td>
+          <td style="white-space:nowrap">
+            <a class="btn btn-outline btn-sm" href="/admin/posts/<%= p.id %>/edit">Edit</a>
+            <% if (p.status === 'published') { %>
+            <a class="btn btn-outline btn-sm" href="/blog/<%= p.slug %>/" target="_blank">View ↗</a>
+            <% } %>
+            <form action="/admin/posts/<%= p.id %>/delete" method="post" style="display:inline" onsubmit="return confirm('Delete this post permanently?')">
+              <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+</div>
+<%- include('_shell-bottom') %>

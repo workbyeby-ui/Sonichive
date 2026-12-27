@@ -1,0 +1,52 @@
+<% var title = 'Team — SonicHive CMS' %>
+<%- include('_shell-top') %>
+<div class="admin-wrap">
+  <div class="top-bar">
+    <div>
+      <h1 class="admin-h1">CMS Team Logins</h1>
+      <p class="admin-sub" style="margin:0">Who can log in and publish. Separate from the author roster credited on articles.</p>
+    </div>
+  </div>
+
+  <div class="admin-card" style="padding:1.75rem;margin-bottom:1.5rem">
+    <h4 style="margin:0 0 1rem;font-size:.9rem">Add a team member</h4>
+    <form method="post" action="/admin/users">
+      <div class="row2">
+        <div class="field"><label for="name">Name</label><input type="text" id="name" name="name" required></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" required minlength="8"></div>
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option value="writer">Writer — can publish posts</option>
+            <option value="admin">Admin — can also manage team &amp; authors</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" type="submit">Create Account</button>
+    </form>
+  </div>
+
+  <div class="admin-card">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
+      <tbody>
+        <% users.forEach(function(u){ %>
+        <tr>
+          <td style="font-weight:600"><%= u.name %></td>
+          <td style="color:var(--muted)"><%= u.email %></td>
+          <td><span class="badge <%= u.role %>"><%= u.role %></span></td>
+          <td>
+            <form action="/admin/users/<%= u.id %>/delete" method="post" onsubmit="return confirm('Remove this login?')">
+              <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('_shell-bottom') %>

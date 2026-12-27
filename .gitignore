@@ -8,3 +8,9 @@ dist/
 build/
 scripts/fix-dubai*.py
 scripts/fix-dubai*.ps1
+
+# CMS: database and user-uploaded media live only on the server's disk —
+# include cms/data.db and public/uploads/ in that server's own backup routine.
+cms/data.db
+cms/data.db-*
+public/uploads/

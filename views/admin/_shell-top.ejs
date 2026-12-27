@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= typeof title !== 'undefined' ? title : 'SonicHive CMS' %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    :root{--bg:#F7F7F8;--card:#FFF;--text:#15161A;--muted:#6B7280;--border:#E5E7EB;--red:#D42020;--red-d:rgba(212,32,32,.08);--green:#16A34A}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px}
+    a{color:inherit;text-decoration:none}
+    .admin-nav{background:#15161A;color:#FFF;padding:0 1.5rem;display:flex;align-items:center;gap:1.75rem;height:56px;position:sticky;top:0;z-index:10}
+    .admin-nav .brand{font-weight:700;letter-spacing:-.02em;margin-right:.5rem}
+    .admin-nav a{color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .15s}
+    .admin-nav a:hover,.admin-nav a.act{color:#FFF}
+    .admin-nav .spacer{flex:1}
+    .admin-nav form{margin:0}
+    .admin-nav button{background:none;border:none;color:rgba(255,255,255,.65);font:inherit;font-size:.85rem;font-weight:500;cursor:pointer}
+    .admin-nav button:hover{color:#FFF}
+    .admin-wrap{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+    .admin-card{background:var(--card);border:1px solid var(--border);border-radius:12px}
+    .admin-h1{font-size:1.4rem;font-weight:700;letter-spacing:-.02em;margin:0 0 .35rem}
+    .admin-sub{color:var(--muted);font-size:.875rem;margin:0 0 1.75rem}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--red);color:#FFF;border:none;border-radius:8px;padding:.6rem 1.1rem;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit}
+    .btn:hover{background:#b81c1c}
+    .btn-outline{background:#FFF;color:var(--text);border:1px solid var(--border)}
+    .btn-outline:hover{background:#F3F4F6}
+    .btn-sm{padding:.4rem .75rem;font-size:.78rem}
+    .btn-danger{background:#FFF;color:#DC2626;border:1px solid #FCA5A5}
+    .btn-danger:hover{background:#FEF2F2}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:.85rem 1rem;border-bottom:1px solid var(--border);font-size:.85rem}
+    th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+    tr:last-child td{border-bottom:none}
+    .badge{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase;padding:.2rem .55rem;border-radius:100px}
+    .badge.published{background:rgba(22,163,74,.1);color:var(--green)}
+    .badge.draft{background:rgba(107,114,128,.12);color:var(--muted)}
+    .badge.admin{background:var(--red-d);color:var(--red)}
+    .badge.writer{background:#EEF2FF;color:#4338CA}
+    .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem}
+    .field{margin-bottom:1.25rem}
+    .field label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.4rem}
+    .field .hint{font-size:.75rem;color:var(--muted);margin-top:.35rem}
+    .field input[type=text],.field input[type=email],.field input[type=password],.field input[type=url],.field textarea,.field select{
+      width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:.85rem;background:#FFF;color:var(--text)
+    }
+    .field textarea{resize:vertical;min-height:80px}
+    .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--red)}
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .error-box{background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;padding:.85rem 1rem;border-radius:8px;font-size:.85rem;margin-bottom:1.25rem}
+    .empty{text-align:center;padding:3rem 1rem;color:var(--muted);font-size:.9rem}
+    img{max-width:100%}
+  </style>
+</head>
+<body>
+<% if (typeof currentUser !== 'undefined' && currentUser) { %>
+<nav class="admin-nav">
+  <span class="brand">SonicHive CMS</span>
+  <a href="/admin">Posts</a>
+  <a href="/admin/authors">Authors</a>
+  <% if (currentUser.role === 'admin') { %><a href="/admin/users">Team</a><% } %>
+  <a href="/" target="_blank">View Site ↗</a>
+  <span class="spacer"></span>
+  <span style="color:rgba(255,255,255,.4);font-size:.8rem">Logged in as <%= currentUser.name %></span>
+  <form action="/admin/logout" method="post"><button type="submit">Log out</button></form>
+</nav>
+<% } %>

@@ -149,6 +149,16 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+/* ── CMS admin (blog + author profiles) ────────────────────── */
+const session = require('express-session');
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'sonichive-cms-dev-secret-change-in-production',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, sameSite: 'lax' },
+}));
+app.use('/admin', require('./cms/routes-admin'));
+
 /* ── Quote endpoint ─────────────────────────────────────────── */
 // Every lead (main website contact form + all Google Ads landing pages —
 // UAE and Saudi Arabia — share this one /api/quote endpoint) is emailed to

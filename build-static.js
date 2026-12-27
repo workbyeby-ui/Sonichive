@@ -70,7 +70,9 @@ if (fs.existsSync(blogViewsDir)) {
     const blogPublicDir = path.join(publicDir, 'blog');
     if (!fs.existsSync(blogPublicDir)) fs.mkdirSync(blogPublicDir, { recursive: true });
 
-    const blogFiles = fs.readdirSync(blogViewsDir).filter(f => f.endsWith('.ejs'));
+    // Files prefixed with "_" (e.g. _post-template.ejs) are CMS partials —
+    // only ever rendered with real data via cms/publish.js, never built standalone.
+    const blogFiles = fs.readdirSync(blogViewsDir).filter(f => f.endsWith('.ejs') && !f.startsWith('_'));
     for (const file of blogFiles) {
         const slug = file.replace('.ejs', '');
         const templatePath = path.join(blogViewsDir, file);
