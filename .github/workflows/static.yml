@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -23,8 +23,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -36,18 +34,12 @@ jobs:
 
       - name: Build static pages from EJS templates
         run: node build-static.js
-
-      - name: Commit rebuilt HTML back to repo
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: rebuild static HTML [skip ci]"
-            git push
-          else
-            echo "No HTML changes to commit."
-          fi
+        # Note: this build is only used for the GitHub Pages artifact below —
+        # it's intentionally NOT committed back to main. public/ in the repo
+        # is the source of truth going forward (kept up to date by committing
+        # real changes directly), since build-static.js's output now depends
+        # on cms/data.db, which only has real content on the production
+        # server, never in this CI checkout.
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
