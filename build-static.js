@@ -117,4 +117,21 @@ for (const name of vrPages) {
     console.log(`✓ Copied: ${name}`);
 }
 
+// Regenerate the blog listing once more, CMS-aware: the generic loop above
+// just rendered blog.ejs with no data (legacy posts only, since that's its
+// safe fallback — see the comment at the top of views/pages/blog.ejs). If
+// the CMS has any published posts (e.g. on the real server, or anywhere
+// cms/data.db already has content), overwrite it with the real merged
+// listing so a routine rebuild — including the GitHub Actions workflow,
+// which runs this script on every push — never un-publishes a CMS post
+// from the /blog/ index. Never throws: a fresh checkout with no CMS
+// dependencies installed yet just keeps the legacy-only listing as-is.
+try {
+    require('./cms/publish').renderBlogListing()
+        .then(() => console.log('✓ Blog listing synced with CMS posts'))
+        .catch(err => console.error('⚠ Could not sync CMS posts into the blog listing:', err.message));
+} catch (err) {
+    console.log('ℹ Skipping CMS sync (cms/ dependencies not installed):', err.message);
+}
+
 console.log('Static build complete!');

@@ -87,6 +87,14 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
     .fl input:focus~label,.fl input:not(:placeholder-shown)~label,.fl select:focus~label,.fl select.has-val~label{top:.55rem;transform:none;font-size:.6rem;letter-spacing:.06em;color:var(--red)}
     .fl textarea:focus~label{top:.55rem;font-size:.6rem;letter-spacing:.06em;color:var(--red)}
     .fl select option{background:#FFF;color:var(--text)}
+    .fl-phone{display:flex;flex-wrap:wrap;gap:.5rem}
+    .fl-phone .phone-hint{width:100%;order:3}
+    .fl-phone .phone-cc{width:112px;flex-shrink:0;padding-left:.7rem;padding-right:1.6rem;font-size:.82rem}
+    .fl-phone input{flex:1;min-width:0}
+    .fl-phone label{left:calc(112px + .5rem + 1.1rem)}
+    .phone-hint{font-size:.72rem;color:var(--muted);margin-top:.4rem;padding-left:.2rem}
+    .fl-phone.invalid input,.fl-phone.invalid .phone-cc{border-color:#D42020}
+    .fl-phone.invalid .phone-hint{color:#D42020}
     .full{grid-column:span 2}
     .req{color:var(--red);margin-left:.15rem}
     .submit-btn{width:100%;grid-column:span 2;background:var(--red);color:#FFF;border:none;border-radius:100px;padding:1.1rem 2rem;font-size:1rem;font-weight:400;cursor:pointer;transition:transform .2s,box-shadow .2s;font-family:var(--fb);margin-top:.5rem;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:.5rem}
@@ -201,6 +209,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
   ]
 }
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.4/bundle/libphonenumber-min.js" defer></script>
 </head>
 <body>
 
@@ -249,9 +258,56 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
           <input type="email" id="email" name="email" placeholder=" " autocomplete="email" required aria-required="true">
           <label for="email">Email Address<span class="req" aria-hidden="true">*</span></label>
         </div>
-        <div class="fl">
-          <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" required aria-required="true">
+        <div class="fl fl-phone" id="phone-field">
+          <select id="phoneCountry" class="phone-cc" aria-label="Country code">
+            <option value="AE" data-dial="+971" selected>🇦🇪 +971</option>
+            <option value="SA" data-dial="+966">🇸🇦 +966</option>
+            <option value="QA" data-dial="+974">🇶🇦 +974</option>
+            <option value="BH" data-dial="+973">🇧🇭 +973</option>
+            <option value="KW" data-dial="+965">🇰🇼 +965</option>
+            <option value="OM" data-dial="+968">🇴🇲 +968</option>
+            <option value="IN" data-dial="+91">🇮🇳 +91</option>
+            <option value="PK" data-dial="+92">🇵🇰 +92</option>
+            <option value="BD" data-dial="+880">🇧🇩 +880</option>
+            <option value="PH" data-dial="+63">🇵🇭 +63</option>
+            <option value="LK" data-dial="+94">🇱🇰 +94</option>
+            <option value="NP" data-dial="+977">🇳🇵 +977</option>
+            <option value="EG" data-dial="+20">🇪🇬 +20</option>
+            <option value="JO" data-dial="+962">🇯🇴 +962</option>
+            <option value="LB" data-dial="+961">🇱🇧 +961</option>
+            <option value="SY" data-dial="+963">🇸🇾 +963</option>
+            <option value="IQ" data-dial="+964">🇮🇶 +964</option>
+            <option value="YE" data-dial="+967">🇾🇪 +967</option>
+            <option value="TR" data-dial="+90">🇹🇷 +90</option>
+            <option value="GB" data-dial="+44">🇬🇧 +44</option>
+            <option value="US" data-dial="+1">🇺🇸 +1</option>
+            <option value="CA" data-dial="+1">🇨🇦 +1</option>
+            <option value="FR" data-dial="+33">🇫🇷 +33</option>
+            <option value="DE" data-dial="+49">🇩🇪 +49</option>
+            <option value="IT" data-dial="+39">🇮🇹 +39</option>
+            <option value="ES" data-dial="+34">🇪🇸 +34</option>
+            <option value="NL" data-dial="+31">🇳🇱 +31</option>
+            <option value="RU" data-dial="+7">🇷🇺 +7</option>
+            <option value="CN" data-dial="+86">🇨🇳 +86</option>
+            <option value="JP" data-dial="+81">🇯🇵 +81</option>
+            <option value="KR" data-dial="+82">🇰🇷 +82</option>
+            <option value="SG" data-dial="+65">🇸🇬 +65</option>
+            <option value="MY" data-dial="+60">🇲🇾 +60</option>
+            <option value="ID" data-dial="+62">🇮🇩 +62</option>
+            <option value="TH" data-dial="+66">🇹🇭 +66</option>
+            <option value="VN" data-dial="+84">🇻🇳 +84</option>
+            <option value="AU" data-dial="+61">🇦🇺 +61</option>
+            <option value="NZ" data-dial="+64">🇳🇿 +64</option>
+            <option value="ZA" data-dial="+27">🇿🇦 +27</option>
+            <option value="NG" data-dial="+234">🇳🇬 +234</option>
+            <option value="KE" data-dial="+254">🇰🇪 +254</option>
+            <option value="BR" data-dial="+55">🇧🇷 +55</option>
+            <option value="MX" data-dial="+52">🇲🇽 +52</option>
+            <option value="" data-dial="">🌐 Other</option>
+          </select>
+          <input type="tel" id="phone" name="phone" placeholder=" " autocomplete="tel" required aria-required="true" inputmode="tel">
           <label for="phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label>
+          <div class="phone-hint" id="phone-hint">e.g. 50 123 4567</div>
         </div>
         <div class="fl">
           <input type="text" id="company" name="company" placeholder=" " autocomplete="organization">
@@ -405,6 +461,31 @@ function toggleFaq(btn){
   body.hidden=!open;
 }
 
+/* Country-aware phone validation (contact form) */
+const phoneField=document.getElementById('phone-field');
+const phoneInput=document.getElementById('phone');
+const phoneCountry=document.getElementById('phoneCountry');
+const phoneHint=document.getElementById('phone-hint');
+function phoneIsValid(){
+  const v=phoneInput.value.trim();
+  if(!v)return false;
+  const iso=phoneCountry.value;
+  if(!iso)return v.replace(/\D/g,'').length>=7; // "Other" — no per-country rule, just a sanity length check
+  return !!(window.libphonenumber && window.libphonenumber.isValidPhoneNumber(v,iso));
+}
+function updatePhoneHint(showError){
+  const dial=phoneCountry.selectedOptions[0].dataset.dial||'';
+  const invalid=showError && phoneInput.value.trim() && !phoneIsValid();
+  phoneField.classList.toggle('invalid',!!invalid);
+  phoneHint.textContent=invalid
+    ? 'That doesn\'t look like a valid number for the selected country.'
+    : (dial?('e.g. '+dial+' 50 123 4567'):'Enter your number with area/city code');
+}
+phoneInput.addEventListener('input',()=>updatePhoneHint(phoneField.classList.contains('invalid')));
+phoneInput.addEventListener('blur',()=>updatePhoneHint(true));
+phoneCountry.addEventListener('change',()=>updatePhoneHint(phoneInput.value.trim().length>0));
+updatePhoneHint(false);
+
 document.getElementById('qform').onsubmit=async(e)=>{
   e.preventDefault();
   const form=e.target;
@@ -414,11 +495,14 @@ document.getElementById('qform').onsubmit=async(e)=>{
   const required=form.querySelectorAll('[required]');
   let firstInvalid=null;
   required.forEach(el=>{
+    if(el===phoneInput)return; // validated separately below with country-aware rules
     if(!el.value.trim()){el.style.borderColor='#D42020';if(!firstInvalid)firstInvalid=el;}
     else{el.style.borderColor='';}
   });
+  updatePhoneHint(true);
+  if(!firstInvalid && !phoneIsValid()){firstInvalid=phoneInput;}
   if(firstInvalid){
-    errBox.textContent='Please fill in all required fields.';
+    errBox.textContent=firstInvalid===phoneInput?'Please enter a valid phone number for the selected country.':'Please fill in all required fields.';
     errBox.style.display='block';
     firstInvalid.focus();
     return;
@@ -427,6 +511,10 @@ document.getElementById('qform').onsubmit=async(e)=>{
   btn.disabled=true;
   btn.innerHTML='<span>Sending...</span>';
   const data=Object.fromEntries(new FormData(form).entries());
+  try{
+    const parsed=window.libphonenumber&&phoneCountry.value?window.libphonenumber.parsePhoneNumber(phoneInput.value.trim(),phoneCountry.value):null;
+    data.phone=parsed?parsed.formatInternational():((phoneCountry.selectedOptions[0].dataset.dial||'')+' '+phoneInput.value.trim()).trim();
+  }catch(_){ /* keep raw digits if parsing unexpectedly fails */ }
   try{
     const res=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
     if(res.ok){

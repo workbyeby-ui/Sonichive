@@ -252,6 +252,9 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
   .ffield.invalid input,.ffield.invalid select{border-color:var(--red)}
   .ferr{display:none;font-size:.72rem;color:var(--red)}
   .ffield.invalid .ferr{display:block}
+  .phone-row{display:flex;gap:.5rem}
+  .phone-row select.phone-cc{width:92px;flex-shrink:0;padding-left:.55rem;padding-right:1.5rem;font-size:.78rem}
+  .phone-row input{flex:1;min-width:0}
   .fsubmit{width:100%;margin-top:.5rem;padding:1rem}
   .fnote{font-size:.72rem;color:var(--ink-3);text-align:center;margin-top:.85rem}
   .fsuccess{display:none;text-align:center;padding:2rem .5rem}
@@ -350,6 +353,7 @@ src="https://www.facebook.com/tr?id=2167808507165226&ev=PageView&noscript=1"
 
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.4/bundle/libphonenumber-min.js" defer></script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -668,8 +672,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="ffield">
               <label for="lf-phone">WhatsApp / Phone *</label>
-              <input id="lf-phone" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 000 0000" required>
-              <span class="ferr">Enter your phone.</span>
+              <div class="phone-row">
+                <select id="lf-phone-cc" class="phone-cc" aria-label="Country code"></select>
+                <input id="lf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="50 123 4567" required>
+              </div>
+              <span class="ferr">Enter a valid phone number for the selected country.</span>
             </div>
           </div>
           <div class="frow">
@@ -773,8 +780,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <div class="ffield">
             <label for="qp-phone">WhatsApp / Phone *</label>
-            <input id="qp-phone" name="phone" type="tel" autocomplete="tel" placeholder="+971 50 000 0000" required>
-            <span class="ferr">Enter your phone.</span>
+            <div class="phone-row">
+              <select id="qp-phone-cc" class="phone-cc" aria-label="Country code"></select>
+              <input id="qp-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="50 123 4567" required>
+            </div>
+            <span class="ferr">Enter a valid phone number for the selected country.</span>
           </div>
         </div>
         <div class="frow">
@@ -833,11 +843,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function val(form, n){ var el = form.querySelector('[name="'+n+'"]'); return el ? el.value.trim() : ''; }
 
+  /* Country code dropdown — shared across every phone field on this page */
+  var PHONE_COUNTRIES = [
+    ['AE','+971'],['SA','+966'],['QA','+974'],['BH','+973'],['KW','+965'],['OM','+968'],
+    ['IN','+91'],['PK','+92'],['BD','+880'],['PH','+63'],['LK','+94'],['NP','+977'],
+    ['EG','+20'],['JO','+962'],['LB','+961'],['SY','+963'],['IQ','+964'],['YE','+967'],
+    ['TR','+90'],['GB','+44'],['US','+1'],['CA','+1'],['FR','+33'],['DE','+49'],
+    ['IT','+39'],['ES','+34'],['NL','+31'],['RU','+7'],['CN','+86'],['JP','+81'],
+    ['KR','+82'],['SG','+65'],['MY','+60'],['ID','+62'],['TH','+66'],['VN','+84'],
+    ['AU','+61'],['NZ','+64'],['ZA','+27'],['NG','+234'],['KE','+254'],['BR','+55'],['MX','+52'],
+    ['','🌐 Other']
+  ];
+  var FLAG = {AE:'🇦🇪',SA:'🇸🇦',QA:'🇶🇦',BH:'🇧🇭',KW:'🇰🇼',OM:'🇴🇲',IN:'🇮🇳',PK:'🇵🇰',BD:'🇧🇩',PH:'🇵🇭',LK:'🇱🇰',NP:'🇳🇵',EG:'🇪🇬',JO:'🇯🇴',LB:'🇱🇧',SY:'🇸🇾',IQ:'🇮🇶',YE:'🇾🇪',TR:'🇹🇷',GB:'🇬🇧',US:'🇺🇸',CA:'🇨🇦',FR:'🇫🇷',DE:'🇩🇪',IT:'🇮🇹',ES:'🇪🇸',NL:'🇳🇱',RU:'🇷🇺',CN:'🇨🇳',JP:'🇯🇵',KR:'🇰🇷',SG:'🇸🇬',MY:'🇲🇾',ID:'🇮🇩',TH:'🇹🇭',VN:'🇻🇳',AU:'🇦🇺',NZ:'🇳🇿',ZA:'🇿🇦',NG:'🇳🇬',KE:'🇰🇪',BR:'🇧🇷',MX:'🇲🇽'};
+  function populatePhoneCountrySelect(select, defaultIso){
+    select.innerHTML = PHONE_COUNTRIES.map(function(c){
+      var iso=c[0], dial=c[1];
+      var label = iso ? ((FLAG[iso]||'')+' '+dial) : dial;
+      return '<option value="'+iso+'" data-dial="'+(iso?dial:'')+'"'+(iso===defaultIso?' selected':'')+'>'+label+'</option>';
+    }).join('');
+  }
+  document.querySelectorAll('select.phone-cc').forEach(function(sel){
+    populatePhoneCountrySelect(sel, document.documentElement.dataset.defaultCountry || 'AE');
+  });
+
+  function phoneIsValid(ccSelect, input){
+    var v = input.value.trim();
+    if(!v) return false;
+    var iso = ccSelect.value;
+    if(!iso) return v.replace(/\D/g,'').length >= 7; // "Other" — sanity length check only
+    return !!(window.libphonenumber && window.libphonenumber.isValidPhoneNumber(v, iso));
+  }
+
   function validate(field){
-    var input = field.querySelector('input,select');
+    var ccSelect = field.querySelector('select.phone-cc');
+    var input = ccSelect ? field.querySelector('input[type=tel]') : field.querySelector('input,select');
     var ok = true;
     if(input.hasAttribute('required')){
-      if(input.type==='email'){ ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()); }
+      if(ccSelect){ ok = phoneIsValid(ccSelect, input); }
+      else if(input.type==='email'){ ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim()); }
       else { ok = input.value.trim().length > 0; }
     }
     field.classList.toggle('invalid', !ok);
@@ -846,10 +889,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   function wire(form, successEl){
     form.querySelectorAll('.ffield').forEach(function(f){
-      var input = f.querySelector('input,select');
+      var ccSelect = f.querySelector('select.phone-cc');
+      var input = ccSelect ? f.querySelector('input[type=tel]') : f.querySelector('input,select');
       if(input && input.hasAttribute('required')){
         input.addEventListener('blur', function(){ validate(f); });
         input.addEventListener('input', function(){ if(f.classList.contains('invalid')) validate(f); });
+      }
+      if(ccSelect){
+        ccSelect.addEventListener('change', function(){ if(f.classList.contains('invalid') || input.value.trim()) validate(f); });
       }
     });
     form.addEventListener('submit', async function(e){
@@ -863,9 +910,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var btn = form.querySelector('.fsubmit');
       btn.disabled = true; btn.textContent = 'Sending…';
 
+      var phoneInput = form.querySelector('input[name="phone"]');
+      var phoneCc = phoneInput ? form.querySelector('select.phone-cc') : null;
+      var phoneFormatted = val(form,'phone');
+      if(phoneCc && phoneCc.value && window.libphonenumber){
+        try{
+          var parsed = window.libphonenumber.parsePhoneNumber(phoneInput.value.trim(), phoneCc.value);
+          if(parsed) phoneFormatted = parsed.formatInternational();
+        }catch(_){ /* keep raw digits if parsing unexpectedly fails */ }
+      } else if(phoneCc){
+        phoneFormatted = ((phoneCc.selectedOptions[0].dataset.dial||'')+' '+val(form,'phone')).trim();
+      }
+
       var payload = {
         name: val(form,'name'), company: val(form,'company'),
-        email: val(form,'email'), phone: val(form,'phone'),
+        email: val(form,'email'), phone: phoneFormatted,
         interest: val(form,'interest'), country: val(form,'country'),
         source: source, gclid: gclid
       };
